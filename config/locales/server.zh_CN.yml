@@ -1,0 +1,13 @@
+zh_CN:
+  retort:
+    invalid_emoji: "此表情不存在或不允许使用。"
+  site_settings:
+    retort_enabled: "在帖子底部启用 Retort 表情回应。"
+    retort_limited_emoji_set: "仅允许使用下方列表中的表情。"
+    retort_allowed_emojis: "允许使用的表情。"
+    retort_allow_multiple_reactions: "允许用户在同一篇帖子上使用多种表情。"
+    retort_disabled_categories: "禁用表情回应的分类名称，用 | 分隔，不区分大小写。"
+    retort_max_per_day: "每位用户每天可添加表情回应的次数。"
+    retort_tl2_max_per_day_multiplier: "信任级别 2 用户每日上限的倍数。"
+    retort_tl3_max_per_day_multiplier: "信任级别 3 用户每日上限的倍数。"
+    retort_tl4_max_per_day_multiplier: "信任级别 4 用户每日上限的倍数。"

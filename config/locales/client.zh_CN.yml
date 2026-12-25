@@ -1,0 +1,8 @@
+zh_CN:
+  js:
+    retort:
+      title: "给这篇帖子添加表情回应"
+      reactions:
+        one_person: "%{first} 使用了 :%{emoji}:"
+        two_people: "%{first} 和 %{second} 使用了 :%{emoji}:"
+        many_people: "%{first}、%{second} 和其他 %{count} 人使用了 :%{emoji}:"

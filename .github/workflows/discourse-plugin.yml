@@ -3,9 +3,21 @@ name: Discourse Plugin
 on:
   push:
     branches:
-      - master
+      - main
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   ci:
+    strategy:
+      fail-fast: false
+      matrix:
+        core: [stable, latest]
     uses: discourse/.github/.github/workflows/discourse-plugin.yml@v1
+    with:
+      name: retort
+      core_ref: ${{ matrix.core }}
+      skip_linting: ${{ matrix.core == 'stable' }}

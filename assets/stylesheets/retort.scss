@@ -1,96 +1,50 @@
-// .topic-post .topic-body { z-index: 3; }
+nav.post-controls:has(> .post-retort-container) {
+  flex-wrap: wrap;
+}
 
-.post-retort {
-  float: left;
-  padding: 2px;
-  z-index: 1;
-  position: relative;
-  outline: 0;
+.post-retort-container,
+.retort-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25em;
+}
 
-  &:hover .post-retort__tooltip {
-    opacity: 1;
-  }
+.post-retort-container {
+  min-width: 0;
 
-  &__tooltip {
-    opacity: 0;
-    transition: 0.5s opacity;
-    position: absolute;
-    bottom: 30px;
-    font-size: 12px;
-    text-align: center;
-    min-width: 125px;
-    max-width: 150px;
-    background: var(--primary);
-    color: var(--secondary);
-    font-weight: bold;
-    padding: 5px;
-    border-radius: 5px;
-    word-wrap: normal;
-    left: 50%;
-    transform: translate(-50%, 0);
-    z-index: 1;
-    pointer-events: none;
-    word-break: break-word;
-    &:after {
-      content: " ";
-      width: 7px;
-      height: 7px;
-      bottom: -5px;
-      left: 50%;
-      transform: rotate(45deg) translate(-50%, 0);
-      position: absolute;
-      background: var(--primary);
+  .post-retort {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+    padding: 0.25em 0.6em;
+    border: 1px solid var(--primary-low);
+    border-radius: 2em;
+    color: var(--primary-high);
+    background: var(--primary-very-low);
+    cursor: pointer;
+    font-size: var(--font-down-1);
+    font-variant-numeric: tabular-nums;
+
+    &:hover,
+    &:focus-visible,
+    &[aria-pressed="true"] {
+      border-color: var(--tertiary);
+      background: var(--tertiary-low);
+      color: var(--tertiary-high);
     }
-  }
 
-  &__count {
-    font-size: 12px;
-    padding: 1px;
-    position: relative;
-    bottom: 1px;
-    left: 1px;
-    font-weight: bold;
-    color: var(--primary-medium);
+    &:disabled {
+      cursor: wait;
+    }
   }
 }
 
-.emoji-picker.has-limited-set {
-  height: auto;
-  width: auto;
-  padding: 10px;
-
-  .limited-emoji-set {
-    display: flex;
-  }
+.retort-picker {
+  padding: 0.5em;
 
   img.emoji {
-    margin-right: 10px;
-    cursor: pointer;
-
-    &:last-of-type {
-      margin-right: 0;
-    }
-  }
-}
-
-.mobile-view .emoji-picker.has-limited-set {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%);
-}
-
-.topic-post.retort nav.post-controls .actions {
-  width: 100%;
-  display: flex;
-  justify-content: flex-end;
-  align-items: flex-start;
-
-  .post-retort-container {
-    margin-right: auto;
-  }
-
-  button.post-retort {
-    flex: 0 1 auto;
+    width: 1.75em;
+    height: 1.75em;
   }
 }
