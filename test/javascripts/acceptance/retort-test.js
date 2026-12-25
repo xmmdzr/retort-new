@@ -18,6 +18,7 @@ function setupTopic(needs) {
     const topic = cloneJSON(topicFixtures["/t/280/1.json"]);
     topic.details.can_create_post = true;
     topic.post_stream.posts[0].retorts = [];
+    topic.post_stream.posts[1].retorts = [{ emoji: "wave", usernames: ["A"] }];
     server.get("/t/280.json", () => helper.response(topic));
 
     let retorts = [];
@@ -42,7 +43,8 @@ acceptance("Retort | post menu", function (needs) {
   test("opens the core picker, reacts, and toggles off", async function (assert) {
     await visit(topicUrl);
     assert.dom(trigger).exists();
-    assert.dom("#post_2 button.retort").doesNotExist();
+    assert.dom("#post_2 button.retort").exists();
+    assert.dom("#post_3 button.retort").doesNotExist();
     await click(trigger);
     await click(".emoji-picker__section-emojis img.emoji");
     assert.dom(".emoji-picker").doesNotExist();
@@ -50,6 +52,7 @@ acceptance("Retort | post menu", function (needs) {
     assert.dom(`${reaction} .post-retort__count`).hasText("1");
     await click(reaction);
     assert.dom(reaction).doesNotExist();
+    assert.dom("#post_2 .post-retort__count").hasText("1");
   });
 
   test("refreshes only a loaded post after a topic message", async function (assert) {
@@ -64,8 +67,9 @@ acceptance("Retort | post menu", function (needs) {
   });
 });
 
-acceptance("Retort | limited picker", function (needs) {
+acceptance("Retort | mobile limited picker", function (needs) {
   needs.user();
+  needs.mobileView();
   needs.settings({
     retort_enabled: true,
     retort_limited_emoji_set: true,

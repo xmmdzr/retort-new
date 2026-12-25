@@ -109,6 +109,21 @@ describe Retort::RetortsController do
       expect(response.status).to eq(403)
     end
 
+    it "disables the API and post field when the plugin is off" do
+      SiteSetting.retort_enabled = false
+      react("heart")
+      expect(response.status).to eq(404)
+      get "/posts/#{post_record.id}.json"
+      expect(response.status).to eq(200)
+      expect(response.parsed_body).not_to have_key("retorts")
+    end
+
+    it "does not let a silenced user react" do
+      user.update!(silenced_till: 1.day.from_now)
+      react("heart")
+      expect(response.status).to eq(403)
+    end
+
     it "rejects missing posts" do
       post "/retorts/0.json", params: { retort: "wave" }
       expect(response.status).to eq(404)

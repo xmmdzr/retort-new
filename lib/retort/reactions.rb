@@ -17,7 +17,7 @@ module Retort
     def self.valid_emoji?(name)
       return false unless name.is_a?(String) && name.match?(/\A[^\s:|\x00]{1,100}(?::t[1-6])?\z/)
       if SiteSetting.retort_limited_emoji_set
-        return false unless SiteSetting.retort_allowed_emojis.split("|").map(&:strip).include?(name)
+        return false if SiteSetting.retort_allowed_emojis.split("|").map(&:strip).exclude?(name)
       end
 
       emoji = Emoji[name]
